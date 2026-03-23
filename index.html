@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Pals Toys | El hogar de los Good Guys</title>
+    <style>
+        /* Paleta de colores basada en el muñeco Good Guy */
+        :root {
+            --amarillo-goodguy: #FFD700;
+            --rojo-goodguy: #D32F2F;
+            --azul-goodguy: #1976D2;
+            --blanco: #FFFFFF;
+            --texto: #333333;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: var(--amarillo-goodguy);
+            color: var(--texto);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Menú de Navegación */
+        header {
+            background-color: var(--rojo-goodguy);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: var(--blanco);
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--amarillo-goodguy);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: var(--azul-goodguy);
+            font-size: 2.5em;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        /* Sección de Video */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            border-radius: 15px;
+            border: 6px solid var(--azul-goodguy);
+            background-color: #000;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Catálogo de Productos */
+        .catalogo {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .producto {
+            background-color: var(--blanco);
+            border: 5px solid var(--azul-goodguy);
+            border-radius: 15px;
+            width: 260px;
+            padding: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto:hover {
+            transform: translateY(-10px);
+            border-color: var(--rojo-goodguy);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 200px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .img-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .producto h3 {
+            color: var(--rojo-goodguy);
+            margin: 0 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .producto p {
+            font-size: 0.95em;
+            flex-grow: 1;
+        }
+
+        .precio {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--azul-goodguy);
+            margin: 15px 0;
+        }
+
+        .btn-comprar {
+            background-color: var(--rojo-goodguy);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #B71C1C;
+        }
+
+        /* Sección Historia */
+        .historia-caja {
+            background-color: var(--blanco);
+            border: 5px dashed var(--rojo-goodguy);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .historia-caja h2 {
+            text-align: center;
+            color: var(--azul-goodguy);
+            margin-top: 0;
+            font-size: 2em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--azul-goodguy);
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Play Pals Toys</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#video">Comercial de TV</a>
+            <a href="#productos">Catálogo</a>
+            <a href="#acerca">Nuestra Historia</a>
+        </nav>
+    </header>
+
+    <div class="container" id="inicio">
+        <section class="hero">
+            <h2>¡Tu amigo hasta el final!</h2>
+            <p>Descubre los juguetes más populares de la temporada. Los muñecos Good Guys hablan, te escuchan y están listos para ser tus mejores amigos. ¡Colecciónalos todos!</p>
+        </section>
+
+        <section id="video">
+            <h2 style="color: var(--rojo-goodguy); text-transform: uppercase;">¡Mira nuestro Comercial Oficial!</h2>
+            <p>Conoce por qué todos los niños quieren un Good Guy en casa.</p>
+            <div class="video-container">
+                <video controls style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; background-color: #000;">
+                    <source src="videos/comercial.mp4" type="video/mp4">
+                    Tu navegador no soporta el reproductor de video retro.
+                </video>
+            </div>
+        </section>
+
+        <section id="productos">
+            <h2 style="color: var(--azul-goodguy); font-size: 2.2em;">Catálogo Oficial</h2>
+            <div class="catalogo">
+                
+                <div class="producto">
+                    <div class="img-container" onclick="reproducirVozChucky()" title="¡Haz clic en mí para escucharme!">
+                        <img src="imagenes/chucky.png" alt="Muñeco Good Guy Chucky">
+                    </div>
+                    <h3>Muñeco Good Guy "Chucky"</h3>
+                    <p>¡Hola, soy Chucky! ¿Quieres jugar? Incluye overol de pana, zapatos rojos y memoria de 3 frases interactivas. <em>(¡Haz clic en su foto para escucharlo!)</em></p>
+                    <div class="precio">$29.99</div>
+                    <button class="btn-comprar" onclick="reproducirVozChucky()">Comprar</button>
+                </div>
+
+                <div class="producto">
+                    <div class="img-container">
+                        <img src="imagenes/tommy .png" alt="Muñeco Good Guy Tommy">
+                    </div>
+                    <h3>Muñeco Good Guy "Tommy"</h3>
+                    <p>El compañero perfecto con un nombre único estampado en el pecho para acompañarte a todas partes.</p>
+                    <div class="precio">$29.99</div>
+                    <button class="btn-comprar">Comprar</button>
+                </div>
+
+                <div class="producto">
+                    <div class="img-container">
+                        <img src="imagenes/herramientas .png" alt="Set de Herramientas Good Guy">
+                    </div>
+                    <h3>Set de Herramientas Good Guy</h3>
+                    <p>¡Para los pequeños constructores! Incluye martillo de plástico de alta resistencia y casco oficial.</p>
+                    <div class="precio">$14.99</div>
+                    <button class="btn-comprar">Comprar</button>
+                </div>
+
+                <div class="producto">
+                    <div class="img-container">
+                        <img src="https://cdn11.bigcommerce.com/s-j1baj4lsns/images/stencil/1280x1280/products/47943/19856/goodguycereal-boxmockup-front__02954.1638719259.png?c=2" alt="Cereal Good Guys">
+                    </div>
+                    <h3>Cereal Good Guys</h3>
+                    <p>Empieza tu día con la energía de un Chico Bueno. ¡Con deliciosos malvaviscos en forma de herramientas!</p>
+                    <div class="precio">$4.99</div>
+                    <button class="btn-comprar">Comprar</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="acerca" class="historia-caja">
+            <h2>Nuestra Historia: La Magia de Play Pals Toys</h2>
+            <p>Fundada con el único propósito de traer sonrisas a los niños de todo el mundo, <strong>Play Pals Toys</strong> se enorgullece de ser la compañía creadora del juguete más innovador del siglo: El muñeco <strong>Good Guy</strong>.</p>
+            <p>Nuestro equipo de ingenieros y diseñadores trabajó incansablemente para desarrollar un compañero interactivo que no solo habla, sino que responde a la voz de su dueño, parpadea y tiene su propia personalidad. Cada Good Guy es único, vestido a la moda y con la promesa absoluta de ser <em>tu amigo hasta el final</em>.</p>
+            <p>A través de los años, hemos expandido nuestra familia. Desde nuestro nutritivo y divertido cereal matutino, hasta nuestra famosa línea de herramientas y accesorios infantiles. En Play Pals nos dedicamos a construir un mundo donde la diversión nunca termina... a menos, claro, que se acaben las baterías.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 1988 Play Pals Toys Corporation. Todos los derechos reservados.</p>
+        <p><em>"Hacemos los juguetes que hacen felices a los niños... y los mantenemos a salvo."</em></p>
+    </footer>
+
+    <audio id="audioChucky" src="chucky-voz.mp3.mp3"></audio>
+
+    <script>
+        function reproducirVozChucky() {
+            var sonido = document.getElementById("audioChucky");
+            sonido.currentTime = 0; // Lo reinicia al principio por si haces varios clics
+            
+            // La función play() ahora tiene un "catch" para avisarte si falta el archivo
+            sonido.play().catch(function(error) {
+                console.log("Error al reproducir:", error);
+                alert("¡Ups! No se encontró el audio. Asegúrate de tener el archivo 'chucky-voz.mp3' guardado en la misma carpeta que esta página.");
+            });
+        }
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>
